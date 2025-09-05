@@ -1,0 +1,33 @@
+openapi: 3.1.0
+info:
+  title: Smokeshow Middleware API
+  version: "1.0.0"
+servers:
+  - url: https://REPLACE_WITH_YOUR_RAILWAY_URL
+paths:
+  /:
+    get:
+      operationId: health
+      summary: Health check
+      responses:
+        '200':
+          description: ok
+  /deals/{dealId}/properties:
+    patch:
+      operationId: deals_updateProperties
+      summary: Update deal properties (stub)
+      parameters:
+        - in: path
+          name: dealId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        '200':
+          description: Properties updated (stub)
